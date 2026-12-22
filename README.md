@@ -1,6 +1,6 @@
 # jdmce.com
 
-A small, rainy, hackable 3D Glasgow. Static files only, served by GitHub Pages. There is no build step.
+A small, rainy 3D city full of things to break into, set in Glasgow. Static files only, served by GitHub Pages. There is no build step.
 
 | Path | What it is |
 | --- | --- |

@@ -147,6 +147,6 @@ export const HACKS = {
     did: 'A public backup held a key to the private storage, and the key did not expire until 2099.', fix: 'Block public access by default, scan for secrets and issue short-lived tokens.', real: 'John reviews Azure and Entra ID, with ScoutSuite and conditional-access reviews.' },
   mobile: { name: 'Phone box', skill: 'Mobile', build: mobile, hints: ['Launch the app and see which check fails first.', 'A check that runs on your phone is a check you control.', 'Hook isDeviceRooted, verifyCertificatePin and currentUserIsAdmin. Leave the weather alone.'],
     did: 'Every check ran on your own phone, so you changed the answers.', fix: 'Treat the app as untrusted and enforce permissions on the server.', real: 'John tests Android apps with Frida and Objection, including reversing and SSL-pinning bypass.' },
-  crane: { name: 'The crane', skill: 'Finale', did: 'Tradition has been restored.', fix: 'None. The council gave up years ago.', real: 'You have hacked Glasgow. Imagine what a professional could find on your network.' },
+  crane: { name: 'The crane', skill: 'Finale', did: 'Tradition has been restored.', fix: 'None. The council gave up years ago.', real: 'You got into all six. Imagine what a professional could find on your network.' },
 };
 export const ORDER = ['network', 'web', 'ad', 'cloud', 'mobile', 'crane'];

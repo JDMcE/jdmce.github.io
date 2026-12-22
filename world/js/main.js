@@ -133,7 +133,7 @@ function win(id) {
 function endCine() { if (!cine) return; const id = cine.id; cine = null; $('skip').hidden = true; mode = 'focus'; target = null; card(id); }
 $('skip').onclick = endCine;
 function card(id) {
-  const H = HACKS[id], end = id === 'crane'; openPanel(end ? 'You hacked Glasgow' : `${H.name}: hacked`, end ? 'All six' : `${H.skill}, ${flags.length} of 6`, 'small win');
+  const H = HACKS[id], end = id === 'crane'; openPanel(end ? 'The whole city is yours' : `${H.name}: hacked`, end ? 'All six' : `${H.skill}, ${flags.length} of 6`, 'small win');
   body.append(...[h('p', { class: 'lead' }, H.did), h('h3', {}, 'How to stop it'), h('p', {}, H.fix), h('h3', {}, end ? 'Seriously, though' : 'In real life'), h('p', {}, H.real),
     end ? h('p', {}, h('a', { class: 'go', href: 'https://www.linkedin.com/in/john-mcewan/', target: '_blank', rel: 'noopener' }, 'Message John on LinkedIn')) : null,
     h('button', { class: end ? 'plain' : 'go', onclick: () => { audio.click(); closePanel(); if (!end && flags.length === 5 && !flags.includes('crane')) toast('The crane is unlocked. The Duke is waiting.', 8); } }, end ? 'Keep exploring' : 'Back to the street')].filter(Boolean));
