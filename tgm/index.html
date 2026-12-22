@@ -2,13 +2,20 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TGM Web</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
   <canvas id="screen" aria-label="Game screen"></canvas>
+
+  <div id="bar"><button id="pause">Pause</button></div>
+  <div id="overlay" hidden><button id="resume">Resume</button><button id="retry">New game</button><button id="tomenu">Menu</button></div>
+  <div id="pad" aria-label="Touch controls">
+    <div class="dir"><button data-k="left" aria-label="Left">◀</button><button data-k="right" aria-label="Right">▶</button><button data-k="down">Down</button></div>
+    <div class="turn"><button data-k="hold">Hold</button><button data-k="up">Drop</button><button data-k="a" aria-label="Rotate one way">↺</button><button data-k="b" aria-label="Rotate the other way">↻</button></div>
+  </div>
 
   <section id="menu">
     <div class="col">
@@ -30,13 +37,16 @@
         <div class="qual"><strong id="qual-grade"></strong><p><span id="qual-note"></span><br><span id="qual-history"></span></p></div>
         <button id="qual-reset" class="ghost">Reset qualification</button>
       </div>
+      <div id="best"><h2>Your best</h2><p id="best-line"></p></div>
+      <div id="controls">
       <h2>Controls</h2>
+      <div class="toggle"><button id="keys-wasd">WASD + arrows</button><button id="keys-arrows">Arrows + Z X</button></div>
       <div id="keys"></div>
       <div class="row">
-        <button id="keys-reset" class="ghost">Reset keys</button>
         <button id="mute" class="ghost">Sound: on</button>
       </div>
-      <p class="hint">↑ ↓ choose mode · ← → change rule · Enter start<br>In game: P pause · Esc menu</p>
+      <p class="hint">↑ ↓ choose mode · ← → change rule · Enter start<br>In game: P pause · Esc menu<br>Gamepads work too.</p>
+      </div>
     </div>
   </section>
 </main>
