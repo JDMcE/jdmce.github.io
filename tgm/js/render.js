@@ -252,8 +252,18 @@ class Renderer {
             : (er.passed ? 'DEMOTION AVOIDED' : 'DEMOTED  ' + G[er.from] + ' → ' + G[er.to]);
           this.text(line, cx, FY + 348, 17, er.passed ? '#7fe0ff' : '#ff7a6a', 'center', 800);
         }
-        this.text('ENTER  retry      ESC  menu', cx, FY + 376, 13, '#9aa3b5', 'center');
+        if (g.newBest) this.text('NEW BEST', cx, FY + 376, 18, '#7be59b', 'center', 800);
       }
+    }
+  }
+
+  // Blocks in cleared rows break apart in their own colours.
+  clearBurst(g, rows) {
+    const s = FH / g.VIS, col = COLORS[g.rule.colors], n = rows.length === 4 ? 6 : 3;
+    for (const y of rows) for (let x = 0; x < g.W; x++) {
+      const cell = g.field[y] && g.field[y][x];
+      if (!cell || y < g.HID) continue;
+      for (let i = 0; i < n; i++) this.sparks.push({ x: FX + (x + Math.random()) * s, y: FY + (y - g.HID + Math.random()) * s, vx: (Math.random() - 0.5) * 5, vy: -Math.random() * 3, life: 18 + Math.random() * 22, c: rows.length === 4 && i % 2 ? '#ffffff' : cell.c === 'G' ? GARBAGE : col[cell.c] });
     }
   }
 
