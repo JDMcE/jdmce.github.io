@@ -381,7 +381,7 @@ export function buildCity(scene, Q) {
   {
     const n = lampPts.length, geo = new THREE.CylinderGeometry(0.2, 2.5, 1, 14, 1, true), m = new THREE.InstancedMesh(geo, new THREE.ShaderMaterial({ uniforms: { uLamp: G.uLamp, uWet: G.uWet }, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
       vertexShader: `varying float vY; varying float vF; void main(){ vY = uv.y; vec4 w = instanceMatrix * vec4(position,1.); vec3 n = normalize(mat3(instanceMatrix) * vec3(normal.x,0.,normal.z)); vec3 v = normalize(cameraPosition - w.xyz); vF = abs(dot(n, normalize(vec3(v.x,0.,v.z)))); gl_Position = projectionMatrix * viewMatrix * w; }`,
-      fragmentShader: `varying float vY, vF; uniform vec3 uLamp; uniform float uWet; void main(){ gl_FragColor = vec4(vec3(1.,.5,.17) * uLamp * pow(vY, 2.2) * pow(vF, 1.5) * .16 * (.45 + .55 * uWet), 1.); }` }), n);
+      fragmentShader: `varying float vY, vF; uniform vec3 uLamp; uniform float uWet; void main(){ gl_FragColor = vec4(vec3(1.,.5,.17) * uLamp * pow(max(vY, 0.), 2.2) * pow(max(vF, 0.), 1.5) * .16 * (.45 + .55 * uWet), 1.); }` }), n);
     const mt = new THREE.Matrix4(); lampPts.forEach(([x, h, z], i) => m.setMatrixAt(i, mt.makeScale(1, h, 1).setPosition(x, h / 2, z))); m.frustumCulled = false; m.renderOrder = 9; scene.add(m);
   }
   bakeLights(lights); b.build(scene);
