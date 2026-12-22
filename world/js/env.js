@@ -142,7 +142,7 @@ export function makeGround(mirror, high) {
         vec3 V = normalize(cameraPosition - vWP);
         vec2 nn = (vec2(ns(p * 9.), ns(p * 9. + 40.)) - .5) * .05 * (1. - pud) + (vec2(g, ns(p * 38. + 11.)) - .5) * .022 * (1. - pud * .95) * (1. - smoothstep(5., 20., dist));
         if (dist < 26.) nn += (ripple(p * 1.6, 0.) + ripple(p * 2.3 + 5., 3.)) * .035 * uWet * (1. - dist / 26.) * (.25 + pud);
-        float fr = .055 + .945 * pow(1. - max(V.y, 0.), 4.);
+        float fr = .055 + .945 * pow(1. - clamp(V.y, 0., 1.), 4.);
         fr *= mix(.42 * damp_ * mix(1., .45 + .55 * cj, k.b * fade), 1., pud);
         vec3 ref = vec3(.02,.04,.05);
         if (uRefOn > .5) {
@@ -181,7 +181,7 @@ export function makeWater(mirror) {
         float a = fbm(q + vec2(t * .16, t * .1)), b = fbm(q * 1.7 - vec2(t * .2, -t * .13) + 9.);
         vec2 nn = vec2(a - .47, b - .47);
         vec3 V = normalize(cameraPosition - vWP);
-        float fr = .06 + .94 * pow(1. - max(V.y, 0.), 3.2);
+        float fr = .06 + .94 * pow(1. - clamp(V.y, 0., 1.), 3.2);
         vec3 ref = vec3(.02,.045,.055);
         if (uRefOn > .5) { vec2 uv = vR.xy / vR.w + nn * vec2(.05, .2);
           ref = (texture2D(tRef, uv).rgb * .5 + texture2D(tRef, uv + vec2(0.,.03)).rgb * .25 + texture2D(tRef, uv - vec2(0.,.03)).rgb * .25); ref = min(ref, vec3(3.)); }
